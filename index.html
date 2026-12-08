@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AveCargo | Transporte de Contenedores y Logística</title>
+  <!-- Ícono en la pestaña del navegador -->
+  <link rel="icon" type="image/png" href="./public/logo-avecargo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-red: #D91E2A;
+      --primary-red-dark: #B0151F;
+      --dark-charcoal: #22252A;
+      --slate-gray: #4A5568;
+      --light-bg: #F7F8FA;
+      --white: #FFFFFF;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1EBE5D;
+      --border-color: #E2E8F0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark-charcoal);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark-charcoal);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary-red);
+    }
+
+    .nav-cta {
+      background-color: var(--primary-red);
+      color: var(--white) !important;
+      padding: 0.6rem 1.25rem;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--primary-red-dark);
+    }
+
+    /* Hero Section - Banner apuntando a public/banner-camion.jpg */
+    .hero {
+      position: relative;
+      background: linear-gradient(100deg, rgba(18, 21, 26, 0.88) 0%, rgba(18, 21, 26, 0.68) 52%, rgba(217, 30, 42, 0.22) 100%),
+                  url('./public/banner-camion.jpg') center/cover no-repeat;
+      background-color: #16181C;
+      color: var(--white);
+      padding: 6rem 5% 5.5rem;
+      display: flex;
+      align-items: center;
+      min-height: 82vh;
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(217, 30, 42, 0.25);
+      border: 1px solid rgba(217, 30, 42, 0.65);
+      color: #FFD6D9;
+      padding: 0.4rem 0.95rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.75rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--primary-red);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #E2E8F0;
+      margin-bottom: 2.25rem;
+      max-width: 640px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0.95rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--white);
+      color: var(--dark-charcoal);
+    }
+
+    /* Section General */
+    section {
+      padding: 5rem 5%;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-tag {
+      color: var(--primary-red);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--dark-charcoal);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-header p {
+      color: var(--slate-gray);
+      font-size: 1.05rem;
+    }
+
+    /* Services Grid */
+    .services-section {
+      background-color: var(--light-bg);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2.25rem 2rem;
+      border: 1px solid var(--border-color);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--primary-red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(217, 30, 42, 0.1);
+      color: var(--primary-red);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      color: var(--dark-charcoal);
+    }
+
+    .service-card p {
+      color: var(--slate-gray);
+      font-size: 0.95rem;
+    }
+
+    /* Location Section */
+    .location-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .location-info h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: var(--dark-charcoal);
+    }
+
+    .location-info p {
+      color: var(--slate-gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1rem;
+      color: var(--dark-charcoal);
+    }
+
+    .info-list svg {
+      color: var(--primary-red);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .map-box {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border-color);
+      height: 400px;
+    }
+
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Contact & Quote Section */
+    .contact-section {
+      background-color: var(--dark-charcoal);
+      color: var(--white);
+    }
+
+    .contact-section .section-header h2 {
+      color: var(--white);
+    }
+
+    .contact-section .section-header p {
+      color: #CBD5E1;
+    }
+
+    .contact-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 1.5rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--white);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .contact-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--primary-red);
+    }
+
+    .contact-item-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--primary-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item-icon.wa-bg {
+      background: var(--whatsapp);
+    }
+
+    .contact-item h4 {
+      font-size: 0.9rem;
+      color: #94A3B8;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .contact-item span {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .quote-form {
+      background: var(--white);
+      padding: 2.25rem;
+      border-radius: 14px;
+      color: var(--dark-charcoal);
+    }
+
+    .quote-form h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--dark-charcoal);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-red);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #16181C;
+      color: #94A3B8;
+      padding: 2.5rem 5%;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin-bottom: 0.4rem;
+    }
+
+    footer a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      color: var(--primary-red);
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--whatsapp);
+      color: var(--white);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+      z-index: 9999;
+      text-decoration: none;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      background-color: var(--whatsapp-dark);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .location-container,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav a:not(.nav-cta) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 4.5rem 5% 4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand">
+      <!-- Logo cargado desde la carpeta public -->
+      <img src="./public/logo-avecargo.png" alt="AveCargo Logotipo">
+    </a>
+
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://wa.me/5491160240329?text=Hola%20AveCargo,%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20de%20transporte." target="_blank" rel="noopener" class="nav-cta">Cotizar Ahora</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        Parque Industrial Tecnológico Quilmes
+      </div>
+      <h1>Transporte de <span>Contenedores</span> y Logística Integral</h1>
+      <p>Soluciones eficientes, seguras y puntuales para el traslado de mercadería desde nuestra base operativa en el Parque Industrial Tecnológico Quilmes hacia todo el país.</p>
+      <div class="hero-buttons">
+        <a href="https://wa.me/5491160240329?text=Hola%20AveCargo,%20quisiera%20consultar%20por%20un%20servicio%20de%20transporte." target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          Escribinos por WhatsApp
+        </a>
+        <a href="#servicios" class="btn btn-outline">Conocer Servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="servicios" class="services-section">
+    <div class="section-header">
+      <span class="section-tag">Qué Hacemos</span>
+      <h2>Nuestros Servicios de Transporte</h2>
+      <p>Contamos con flota equipada y personal capacitado para responder a cada necesidad operativa de tu cadena logística.</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Servicio 1 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="M6 4v16M10 4v16M14 4v16M18 4v16"></path>
+          </svg>
+        </div>
+        <h3>Transporte de Contenedores</h3>
+        <p>Retiro y entrega de contenedores de 20 y 40 pies desde terminales portuarias y depósitos fiscales con seguimiento continuo.</p>
+      </div>
+
+      <!-- Servicio 2 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 3h15v13H1z"></path>
+            <path d="M16 8h4l3 3v5h-7V8z"></path>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+        </div>
+        <h3>Cargas Generales</h3>
+        <p>Distribución segura de mercadería paletizada, maquinaria e insumos industriales para empresas y centros de distribución.</p>
+      </div>
+
+      <!-- Servicio 3 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 17l6-6 4 4 8-8"></path>
+            <path d="M17 7h4v4"></path>
+          </svg>
+        </div>
+        <h3>Cargas a Granel</h3>
+        <p>Traslado especializado de materias primas y productos sin envasar optimizando capacidad y tiempos de descarga.</p>
+      </div>
+
+      <!-- Servicio 4 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <h3>Cargas Sueltas</h3>
+        <p>Manipulación cuidadosa y transporte de bultos individuales, cajas o piezas de diversas dimensiones.</p>
+      </div>
+
+      <!-- Servicio 5 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+        </div>
+        <h3>Consolidados</h3>
+        <p>Agrupamiento eficiente de cargas de distintos remitentes en una misma unidad para reducir costos logísticos.</p>
+      </div>
+
+      <!-- Servicio 6 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+        </div>
+        <h3>Desconsolidados</h3>
+        <p>Operaciones ágiles de vaciado, clasificación y entrega fraccionada en nuestro centro operativo de Quilmes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Section -->
+  <section id="ubicacion">
+    <div class="section-header">
+      <span class="section-tag">Base Operativa</span>
+      <h2>Ubicación Estratégica en Quilmes</h2>
+      <p>Operamos desde un polo industrial clave en Zona Sur con acceso directo a las principales autopistas y puertos.</p>
+    </div>
+
+    <div class="location-container">
+      <div class="location-info">
+        <h3>Parque Industrial Tecnológico Quilmes</h3>
+        <p>Nuestra ubicación sobre Avenida General Belgrano permite una rápida conexión con el Puerto de Buenos Aires, Puerto Dock Sud, Autopista Buenos Aires - La Plata y corredores nacionales.</p>
+
+        <ul class="info-list">
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <div>
+              <strong>Dirección:</strong><br>
+              Avenida General Belgrano, Parque Industrial Tecnológico Quilmes, Galpón 63, Quilmes, Provincia de Buenos Aires.
+            </div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <div>
+              <strong>Operativa:</strong><br>
+              Coordinación logística programada y atención directa para empresas.
+            </div>
+          </li>
+        </ul>
+
+        <a href="https://wa.me/5491160240329?text=Hola%20AveCargo,%20quisiera%20coordinar%20una%20operaci%C3%B3n%20en%20el%20Galp%C3%B3n%2063%20del%20Parque%20Industrial%20Tecnol%C3%B3gico%20Quilmes." target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          Contactar Base Operativa
+        </a>
+      </div>
+
+      <div class="map-box">
+        <iframe
+          src="https://www.google.com/maps?q=Parque+Industrial+Tecnologico+Quilmes,+Av.+Gral.+Belgrano,+Quilmes,+Buenos+Aires&output=embed"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa Parque Industrial Tecnológico Quilmes">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contacto" class="contact-section">
+    <div class="section-header">
+      <span class="section-tag">Atención Directa</span>
+      <h2>Contactanos y Cotizá tu Carga</h2>
+      <p>Comunicate por WhatsApp, teléfono o envianos los detalles de tu operación para recibir asesoramiento inmediato.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <a href="https://wa.me/5491160240329?text=Hola%20AveCargo,%20necesito%20cotizar%20un%20flete." target="_blank" rel="noopener" class="contact-item">
+          <div class="contact-item-icon wa-bg">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>WhatsApp Directo</h4>
+            <span>+54 9 11 6024-0329</span>
+          </div>
+        </a>
+
+        <a href="tel:+541160240329" class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+          <div>
+            <h4>Teléfono</h4>
+            <span>+11 6024-0329</span>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/ave.cargo/" target="_blank" rel="noopener" class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </div>
+          <div>
+            <h4>Instagram Oficial</h4>
+            <span>@ave.cargo</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Formulario que redirige a WhatsApp -->
+      <form class="quote-form" id="whatsappForm">
+        <h3>Solicitar Presupuesto Rápido</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre / Empresa</label>
+            <input type="text" id="nombre" placeholder="Ej: Logística Sur S.A." required>
+          </div>
+          <div class="form-group">
+            <label for="servicio">Tipo de Servicio</label>
+            <select id="servicio">
+              <option value="Transporte de Contenedores">Transporte de Contenedores</option>
+              <option value="Cargas Generales">Cargas Generales</option>
+              <option value="Cargas a Granel">Cargas a Granel</option>
+              <option value="Cargas Sueltas">Cargas Sueltas</option>
+              <option value="Consolidados">Consolidados</option>
+              <option value="Desconsolidados">Desconsolidados</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="origen">Origen</label>
+            <input type="text" id="origen" placeholder="Ej: Puerto Buenos Aires" required>
+          </div>
+          <div class="form-group">
+            <label for="destino">Destino</label>
+            <input type="text" id="destino" placeholder="Ej: Quilmes, Buenos Aires" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="detalle">Detalles de la carga (opcional)</label>
+          <textarea id="detalle" rows="3" placeholder="Peso aproximado, tipo de contenedor, fecha estimada..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-whatsapp" style="width: 100%;">
+          Enviar Consulta por WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>AveCargo</strong> — Avenida General Belgrano, Parque Industrial Tecnológico Quilmes, Galpón 63.</p>
+    <p>Tel: <a href="tel:+541160240329">+11 6024-0329</a> | Instagram: <a href="https://www.instagram.com/ave.cargo/" target="_blank" rel="noopener">@ave.cargo</a></p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/5491160240329?text=Hola%20AveCargo,%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+  </a>
+
+  <script>
+    document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value;
+      const servicio = document.getElementById('servicio').value;
+      const origen = document.getElementById('origen').value;
+      const destino = document.getElementById('destino').value;
+      const detalle = document.getElementById('detalle').value;
+
+      let mensaje = `Hola AveCargo, soy *${nombre}* y quisiera solicitar una cotización:\n\n`;
+      mensaje += `• *Servicio:* ${servicio}\n`;
+      mensaje += `• *Origen:* ${origen}\n`;
+      mensaje += `• *Destino:* ${destino}\n`;
+      if (detalle.trim() !== '') {
+        mensaje += `• *Detalles:* ${detalle}`;
+      }
+
+      const url = `https://wa.me/5491160240329?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+    });
+  </script>
+
+</body>
+</html>
